@@ -11,7 +11,10 @@ app = FastAPI()
 def get_msg():
     return {"msg": "hello from roniths server"}
 
+@app.get('/')
+def root_msg():
+    return {"msg":"yall in home page gooners"}
+
 
 if __name__ == "__main__":
-    # Host must be 0.0.0.0 to accept connections from outside the container
     uvicorn.run(app, host="0.0.0.0", port=8000)
